@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Villa & Dimas - Wedding Invitation</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #eef3f8;
+  color: #42566c;
+  text-align: center;
+}
+
+.cover {
+  min-height: 100vh;
+  padding: 55px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(145deg,#dce9f5,#ffffff,#d9e5f0);
+}
+
+.small {
+  letter-spacing: 4px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 48px;
+  font-weight: normal;
+  font-style: italic;
+  color: #54718e;
+  margin: 25px 0;
+}
+
+.date {
+  letter-spacing: 3px;
+  font-size: 14px;
+}
+
+.card {
+  background: white;
+  margin: 25px auto;
+  padding: 35px 22px;
+  max-width: 500px;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px #71869b20;
+}
+
+h2 {
+  color: #6483a2;
+  font-weight: normal;
+  font-style: italic;
+}
+
+.name {
+  font-size: 30px;
+  color: #527493;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+
+button {
+  background: #6685a3;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+section {
+  padding: 45px 20px;
+}
+
+#invitation {
+  display: none;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #dce5ed;
+  margin: 25px 0;
+}
+
+footer {
+  padding: 30px;
+  background: #dce8f2;
+  font-style: italic;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cover">
+  <div class="small">The Wedding Of</div>
+  <h1>Villa & Dimas</h1>
+  <div class="date">05 • 12 • 2026</div>
+
+  <div class="card">
+    <p>Kepada Yth.</p>
+    <p>Bapak/Ibu/Saudara/i</p>
+    <div class="name" id="guest">Tamu Undangan</div>
+    <p>Dengan penuh kebahagiaan, kami mengundang Anda untuk hadir di hari istimewa kami.</p>
+    <button onclick="openInvitation()">Buka Undangan</button>
+  </div>
+</div>
+
+<div id="invitation">
+
+<section>
+  <div class="small">Assalamu'alaikum Wr. Wb.</div>
+  <h2>Dengan Memohon Rahmat Allah SWT</h2>
+  <p>Kami bermaksud menyelenggarakan pernikahan kami dan mengundang Anda untuk menjadi bagian dari kebahagiaan ini.</p>
+</section>
+
+<section class="card">
+  <h2>Villa</h2>
+  <p>&</p>
+  <h2>Dimas</h2>
+  <hr>
+  <h2>Akad Nikah</h2>
+  <p>05 Desember 2026</p>
+  <p>07.30 WIB</p>
+  <hr>
+  <h2>Resepsi</h2>
+  <p>05 Desember 2026</p>
+  <p>10.30 WIB</p>
+</section>
+
+<section class="card">
+  <h2>Lokasi Acara</h2>
+  <p>Alamat dan tautan Google Maps akan ditambahkan.</p>
+</section>
+
+<section>
+  <h2>Merupakan kebahagiaan bagi kami</h2>
+  <p>Apabila Anda berkenan hadir dan memberikan doa restu.</p>
+  <h2>Villa & Dimas</h2>
+</section>
+
+<footer>
+  Terima kasih atas doa dan kehadiran Anda.
+  <br><br>
+  Villa & Dimas ♥
+</footer>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const guest = params.get("to");
+
+if (guest) {
+  document.getElementById("guest").textContent =
+    guest.replace(/\+/g, " ");
+}
+
+function openInvitation() {
+  document.getElementById("invitation").style.display = "block";
+  document.getElementById("invitation").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+</script>
+
+</body>
+</html>
