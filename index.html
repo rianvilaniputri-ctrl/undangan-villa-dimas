@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,13 +8,13 @@
 <title>The Wedding of Dimas & Villa</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Parisienne&display=swap" rel="stylesheet">
 
 <style>
 :root {
   --cream: #f7f2e9;
-  --white: #ffffff;
-  --gold: #c5a878;
+  --white: #fffdf7;
+  --gold: #e2c99b;
   --green: #788b72;
   --dark: #20251f;
 }
@@ -48,7 +49,7 @@ p,
 .form-box select,
 .gift-card p {
   font-weight: 500;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, .65);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .28);
 }
 
 .eyebrow,
@@ -58,18 +59,18 @@ p,
 .photo-heading p,
 .bottom-nav a {
   font-weight: 500;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, .75);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .30);
 }
 
 h1, h2, h3,
 #guestName,
 .count-item strong {
-  text-shadow: 0 2px 5px rgba(0, 0, 0, .45);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, .28);
 }
 
 .button {
   font-weight: 500;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .25);
 }
 
 button, input, textarea, select {
@@ -108,7 +109,7 @@ section {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(14,18,14,.58);
+  background: rgba(14,18,14,.46);
 }
 
 .content {
@@ -298,6 +299,42 @@ p {
 
 .invitation-text p {
   margin-bottom: 18px;
+}
+
+/* JUDUL THE WEDDING OF */
+
+.wedding-heading {
+  font-family: 'Parisienne', cursive;
+  font-size: clamp(38px, 9vw, 52px);
+  font-weight: 400;
+  line-height: 1.25;
+  color: #f0d9ae;
+  margin-bottom: 10px;
+  text-shadow: 0 1px 3px rgba(0,0,0,.22);
+}
+
+/* ORNAMEN CINCIN */
+
+.ring-ornament {
+  display: block;
+  width: 68px;
+  height: 38px;
+  margin: 5px auto 20px;
+  overflow: visible;
+}
+
+.ring-ornament circle {
+  fill: none;
+  stroke: #e2c99b;
+  stroke-width: 1.7;
+}
+
+.ring-ornament .ring-left {
+  transform: translateX(5px);
+}
+
+.ring-ornament .ring-right {
+  transform: translateX(-5px);
 }
 
 .couple-names {
@@ -647,9 +684,13 @@ p {
   <div class="background"></div>
 
   <div class="content invitation-text">
-    <p class="eyebrow">The Wedding of</p>
 
-    <div class="line"></div>
+    <div class="wedding-heading">The Wedding of</div>
+
+    <svg class="ring-ornament" viewBox="0 0 68 38" aria-label="Ornamen cincin">
+      <circle class="ring-left" cx="27" cy="19" r="11"></circle>
+      <circle class="ring-right" cx="41" cy="19" r="11"></circle>
+    </svg>
 
     <div class="couple-names">
       RIAN VILANI PUTRI, Amd.KL
