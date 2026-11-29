@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#20251f">
-
 <title>The Wedding of Dimas & Villa</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +17,6 @@
   --gold: #c5a878;
   --green: #788b72;
   --dark: #20251f;
-  --soft: rgba(255,255,255,.12);
 }
 
 * {
@@ -39,7 +37,7 @@ body {
   overflow-x: hidden;
 }
 
-button, input, textarea {
+button, input, textarea, select {
   font: inherit;
 }
 
@@ -99,10 +97,7 @@ section {
   font-weight: 400;
 }
 
-.serif {
-  font-family: 'Cormorant Garamond', serif;
-}
-
+.serif,
 h1, h2, h3 {
   font-family: 'Cormorant Garamond', serif;
   font-weight: 400;
@@ -155,7 +150,7 @@ p {
   margin: 25px auto;
 }
 
-/* COVER */
+/* COVER - TETAP SEPERTI DESAIN SEBELUMNYA */
 
 #cover {
   min-height: 100svh;
@@ -207,41 +202,55 @@ p {
   margin-top: 8px;
 }
 
+/* FOTO PREWEDDING UTAMA SETELAH COVER */
+
+#main-photo {
+  min-height: auto;
+  padding: 0;
+  display: block;
+  background: #171a16;
+}
+
+.main-photo-wrap {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 35px 18px 45px;
+}
+
+.photo-heading {
+  margin-bottom: 25px;
+}
+
+.photo-heading p {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.full-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100svh;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
 /* WELCOME */
 
-#welcome .background {
-  background-image: url("foto-prewedding-hijau.png");
-}
-
-#story .background {
-  background-image: url("foto-prewedding-hijau.png");
-}
-
-#date .background {
-  background-image: url("foto-prewedding.png");
-}
-
-#event .background {
-  background-image: url("foto-prewedding-hijau.png");
-}
-
-#media .background {
-  background-image: url("foto-prewedding.png");
-}
-
-#gallery .background {
-  background-image: url("foto-prewedding-hijau.png");
-}
-
-#wishes .background {
-  background-image: url("foto-prewedding.png");
-}
-
+#welcome .background,
+#story .background,
+#event .background,
+#gallery .background,
 #gift .background {
   background-image: url("foto-prewedding-hijau.png");
 }
 
-#closing .background {
+#date .background,
+#media .background,
+#wishes .background {
   background-image: url("foto-prewedding.png");
 }
 
@@ -305,7 +314,11 @@ p {
   margin-top: 5px;
 }
 
-/* EVENT */
+/* DETAIL ACARA */
+
+#event {
+  min-height: 100vh;
+}
 
 .event-grid {
   display: grid;
@@ -359,7 +372,7 @@ p {
   height: 320px;
 }
 
-/* FORM */
+/* FORM RSVP */
 
 .form-box {
   max-width: 500px;
@@ -396,7 +409,7 @@ p {
   resize: vertical;
 }
 
-/* GIFT */
+/* WEDDING GIFT */
 
 .gift-card {
   max-width: 450px;
@@ -410,13 +423,47 @@ p {
   margin: 8px 0;
 }
 
-/* FOOTER */
+/* FOTO HIJAU SEBELUM TERIMA KASIH */
+
+#closing-photo {
+  min-height: auto;
+  display: block;
+  padding: 0;
+  background: #171a16;
+}
+
+.closing-photo-wrap {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 35px 18px;
+}
+
+.closing-photo-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100svh;
+  object-fit: contain;
+}
+
+/* THANK YOU */
+
+#closing {
+  min-height: 100svh;
+}
+
+#closing .background {
+  background-image: url("foto-prewedding-hijau.png");
+}
 
 .footer-text {
   font-size: 10px;
   letter-spacing: 2px;
   margin-top: 35px;
 }
+
+/* NAVIGASI BAWAH */
 
 .bottom-nav {
   position: fixed;
@@ -458,6 +505,15 @@ p {
 @media (max-width: 600px) {
   section {
     padding: 75px 20px;
+  }
+
+  #cover {
+    padding: 30px 20px;
+  }
+
+  .main-photo-wrap,
+  .closing-photo-wrap {
+    padding: 25px 12px 35px;
   }
 
   .event-grid {
@@ -516,6 +572,65 @@ p {
     <button class="button" onclick="openInvitation()">
       Buka Undangan
     </button>
+  </div>
+</section>
+
+<!-- FOTO PREWEDDING UTUH SETELAH COVER -->
+<section id="main-photo">
+  <div class="main-photo-wrap">
+    <div class="photo-heading">
+      <p>Our Beginning</p>
+    </div>
+
+    <img
+      class="full-photo"
+      src="foto-prewedding.png"
+      alt="Foto prewedding Dimas dan Villa">
+  </div>
+</section>
+
+<!-- DETAIL ACARA LANGSUNG DI BAWAH FOTO -->
+<section id="event">
+  <div class="background"></div>
+
+  <div class="content">
+    <p class="eyebrow">The Celebration</p>
+    <h2 class="script">Wedding Event</h2>
+
+    <div class="event-grid">
+      <div class="event-card">
+        <h3>Akad</h3>
+        <p>Sabtu</p>
+        <p class="gold">05 Desember 2026</p>
+        <div class="line"></div>
+        <p>07.30 WIB</p>
+      </div>
+
+      <div class="event-card">
+        <h3>Resepsi</h3>
+        <p>Sabtu</p>
+        <p class="gold">05 Desember 2026</p>
+        <div class="line"></div>
+        <p>10.30 WIB</p>
+      </div>
+    </div>
+
+    <div class="location">
+      <p class="eyebrow">Lokasi Acara</p>
+
+      <p>
+        Jl. Mata Air Km. 12,<br>
+        Kurungan Nyawa<br>
+        Paud Bintang Kecil
+      </p>
+
+      <a class="button"
+         href="https://www.google.com/maps/search/?api=1&query=Paud+Bintang+Kecil+Kurungan+Nyawa+Jl+Mata+Air+Km+12"
+         target="_blank"
+         rel="noopener">
+        Buka Google Maps
+      </a>
+    </div>
   </div>
 </section>
 
@@ -608,51 +723,6 @@ p {
     <button class="button" onclick="downloadCalendar()">
       Simpan Tanggal
     </button>
-  </div>
-</section>
-
-<!-- THE CELEBRATION -->
-<section id="event">
-  <div class="background"></div>
-
-  <div class="content">
-    <p class="eyebrow">The Celebration</p>
-    <h2 class="script">Wedding Event</h2>
-
-    <div class="event-grid">
-      <div class="event-card">
-        <h3>Akad</h3>
-        <p>Sabtu</p>
-        <p class="gold">05 Desember 2026</p>
-        <div class="line"></div>
-        <p>07.30 WIB</p>
-      </div>
-
-      <div class="event-card">
-        <h3>Resepsi</h3>
-        <p>Sabtu</p>
-        <p class="gold">05 Desember 2026</p>
-        <div class="line"></div>
-        <p>10.30 WIB</p>
-      </div>
-    </div>
-
-    <div class="location">
-      <p class="eyebrow">Lokasi Acara</p>
-
-      <p>
-        Jl. Mata Air Km. 12,<br>
-        Kurungan Nyawa<br>
-        Paud Bintang Kecil
-      </p>
-
-      <a class="button"
-         href="https://www.google.com/maps/search/?api=1&query=Paud+Bintang+Kecil+Kurungan+Nyawa+Jl+Mata+Air+Km+12"
-         target="_blank"
-         rel="noopener">
-        Buka Google Maps
-      </a>
-    </div>
   </div>
 </section>
 
@@ -770,14 +840,23 @@ p {
   </div>
 </section>
 
-<!-- CLOSING -->
+<!-- FOTO PREWEDDING HIJAU MENJELANG TERIMA KASIH -->
+<section id="closing-photo">
+  <div class="closing-photo-wrap">
+    <img
+      src="foto-prewedding-hijau.png"
+      alt="Foto prewedding hijau Dimas dan Villa">
+  </div>
+</section>
+
+<!-- CLOSING / TERIMA KASIH -->
 <section id="closing">
   <div class="background"></div>
 
   <div class="content">
     <p class="eyebrow">Dimas & Villa</p>
 
-    <h2 class="script">Thank You</h2>
+    <h2 class="script">Terima Kasih</h2>
 
     <p>
       Merupakan kebahagiaan bagi kami apabila
@@ -813,7 +892,7 @@ p {
 <!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav">
   <a href="#cover">Home</a>
-  <a href="#story">Story</a>
+  <a href="#main-photo">Foto</a>
   <a href="#event">Event</a>
   <a href="#gallery">Gallery</a>
   <a href="#wishes">Wishes</a>
@@ -821,54 +900,41 @@ p {
 </nav>
 
 <script>
-/* ==============================
-   NAMA TAMU DARI LINK UNDANGAN
-   Contoh: ?to=Ibu%20Siti
-================================ */
+/* NAMA TAMU DARI LINK UNDANGAN */
 
 const params = new URLSearchParams(window.location.search);
 const guest = params.get("to");
 
 if (guest) {
-  document.getElementById("guestName").textContent =
-    decodeURIComponent(guest.replace(/\+/g, " "));
+  document.getElementById("guestName").textContent = guest;
 }
 
-/* ==============================
-   BUKA UNDANGAN
-================================ */
+/* BUKA UNDANGAN */
 
 function openInvitation() {
-  document.getElementById("welcome").scrollIntoView({
+  document.getElementById("main-photo").scrollIntoView({
     behavior: "smooth"
   });
 
-  // Coba mulai musik setelah tombol dibuka
   const music = document.getElementById("backgroundMusic");
 
-  music.play().then(() => {
-    document.getElementById("musicButton").textContent = "♫";
-  }).catch(() => {
-    // Jika musik belum tersedia atau gagal diputar,
-    // tombol musik tetap bisa digunakan.
+  music.play().catch(() => {
+    // Musik dapat diputar melalui tombol musik.
   });
 }
 
-/* ==============================
-   COUNTDOWN
-================================ */
+/* COUNTDOWN */
 
 const weddingDate = new Date("2026-12-05T07:30:00+07:00").getTime();
 
 function updateCountdown() {
-  const now = new Date().getTime();
+  const now = Date.now();
   const distance = weddingDate - now;
 
   if (distance <= 0) {
-    document.getElementById("days").textContent = "00";
-    document.getElementById("hours").textContent = "00";
-    document.getElementById("minutes").textContent = "00";
-    document.getElementById("seconds").textContent = "00";
+    ["days", "hours", "minutes", "seconds"].forEach(id => {
+      document.getElementById(id).textContent = "00";
+    });
     return;
   }
 
@@ -899,9 +965,7 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* ==============================
-   SIMPAN TANGGAL KE KALENDER
-================================ */
+/* SIMPAN TANGGAL KE KALENDER */
 
 function downloadCalendar() {
   const calendarText =
@@ -933,13 +997,7 @@ END:VCALENDAR`;
   URL.revokeObjectURL(url);
 }
 
-/* ==============================
-   RSVP KE WHATSAPP
-================================ */
-
-// GANTI nomor ini dengan nomor WhatsApp penerima RSVP.
-// Format: kode negara + nomor, tanpa tanda + atau spasi.
-// Contoh format Indonesia: 628xxxxxxxxxx
+/* RSVP KE WHATSAPP */
 
 const RSVP_WHATSAPP = "628XXXXXXXXXX";
 
@@ -977,12 +1035,7 @@ Untuk pernikahan Dimas & Villa, 05 Desember 2026.`;
   window.open(whatsappURL, "_blank");
 });
 
-/* ==============================
-   SALIN NOMOR REKENING
-================================ */
-
-// GANTI teks nomor rekening di bagian Wedding Gift.
-// Pastikan nomor rekening sudah benar sebelum undangan dibagikan.
+/* SALIN NOMOR REKENING */
 
 function copyAccount() {
   const account = document.getElementById("accountNumber").textContent;
@@ -1003,9 +1056,7 @@ function copyAccount() {
   }
 }
 
-/* ==============================
-   MUSIK
-================================ */
+/* MUSIK */
 
 function toggleMusic() {
   const music = document.getElementById("backgroundMusic");
