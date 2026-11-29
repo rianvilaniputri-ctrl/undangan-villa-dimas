@@ -303,11 +303,31 @@ p {
   margin-bottom: 18px;
 }
 
+/* NAMA MEMPELAI - FONT SIMPLE, BUKAN HURUF SAMBUNG */
+
 .couple-names {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(38px, 9vw, 65px);
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(16px, 4.5vw, 24px);
+  font-weight: 600;
+  letter-spacing: .7px;
+  line-height: 1.5;
   color: var(--gold);
-  margin: 20px 0;
+  margin: 16px 0 8px;
+  text-transform: uppercase;
+}
+
+.couple-family {
+  font-size: 10px;
+  line-height: 1.8;
+  letter-spacing: .2px;
+  margin-bottom: 14px;
+}
+
+.couple-divider {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin: 8px 0;
 }
 
 /* STORY */
@@ -688,7 +708,23 @@ p {
 
     <div class="line"></div>
 
-    <p class="couple-names">Dimas & Villa</p>
+    <div class="couple-names">
+      RIAN VILANI PUTRI, Amd.KL
+    </div>
+    <p class="couple-family">
+      Putri pertama dari<br>
+      Bapak Heri Riswanto &amp; Ibu Tri Maryani, S.Pd
+    </p>
+
+    <p class="couple-divider">&amp;</p>
+
+    <div class="couple-names">
+      DIMAS GUSTI ERLANGGA, Amd.KL
+    </div>
+    <p class="couple-family">
+      Putra tunggal dari<br>
+      Bapak Adang Kadar Sholihat &amp; Ibu Yuniar Mulyati
+    </p>
 
     <p>
       Merupakan suatu kehormatan dan kebahagiaan bagi kami
