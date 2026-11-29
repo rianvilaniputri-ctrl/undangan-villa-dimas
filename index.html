@@ -38,8 +38,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* PERJELAS TULISAN TANPA MENGUBAH LAYOUT */
-
 p,
 .event-card p,
 .invitation-text p,
@@ -275,7 +273,7 @@ p {
   margin: 0 auto;
 }
 
-/* WELCOME */
+/* BACKGROUND */
 
 #welcome .background,
 #story .background,
@@ -291,7 +289,7 @@ p {
   background-image: url("foto-prewedding.png");
 }
 
-/* INVITATION TEXT */
+/* NAMA MEMPELAI */
 
 .invitation-text {
   max-width: 570px;
@@ -301,8 +299,6 @@ p {
 .invitation-text p {
   margin-bottom: 18px;
 }
-
-/* NAMA MEMPELAI - FONT SERIF UNDANGAN */
 
 .couple-names {
   font-family: 'Cormorant Garamond', serif;
@@ -480,7 +476,7 @@ p {
   margin: 8px 0;
 }
 
-/* FOTO HIJAU SEBELUM TERIMA KASIH */
+/* FOTO PENUTUP */
 
 #closing-photo {
   min-height: auto;
@@ -520,7 +516,7 @@ p {
   margin-top: 35px;
 }
 
-/* NAVIGASI BAWAH */
+/* NAVIGASI */
 
 .bottom-nav {
   position: fixed;
@@ -632,7 +628,7 @@ p {
   </div>
 </section>
 
-<!-- FOTO PREWEDDING UTUH SETELAH COVER -->
+<!-- FOTO PREWEDDING UTUH -->
 <section id="main-photo">
   <div class="main-photo-wrap">
     <div class="photo-heading">
@@ -643,6 +639,37 @@ p {
       class="full-photo"
       src="foto-prewedding.png"
       alt="Foto prewedding Dimas dan Villa">
+  </div>
+</section>
+
+<!-- HALAMAN NAMA MEMPELAI -->
+<section id="welcome">
+  <div class="background"></div>
+
+  <div class="content invitation-text">
+    <p class="eyebrow">The Wedding of</p>
+
+    <div class="line"></div>
+
+    <div class="couple-names">
+      RIAN VILANI PUTRI, Amd.KL
+    </div>
+
+    <p class="couple-family">
+      Putri pertama dari<br>
+      Bapak Heri Riswanto &amp; Ibu Tri Maryani, S.Pd
+    </p>
+
+    <p class="couple-divider">&amp;</p>
+
+    <div class="couple-names">
+      DIMAS GUSTI ERLANGGA, Amd.KL
+    </div>
+
+    <p class="couple-family">
+      Putra tunggal dari<br>
+      Bapak Adang Kadar Sholihat &amp; Ibu Yuniar Mulyati
+    </p>
   </div>
 </section>
 
@@ -691,40 +718,6 @@ p {
   </div>
 </section>
 
-<!-- WELCOME / NAMA MEMPELAI -->
-<section id="welcome">
-  <div class="background"></div>
-
-  <div class="content invitation-text">
-    <p class="eyebrow">Assalamualaikum Warahmatullahi Wabarakatuh</p>
-
-    <p>
-      Kami mengundang Bapak/Ibu/Saudara/i untuk hadir
-      dan memberikan doa restu pada acara pernikahan kami.
-    </p>
-
-    <div class="line"></div>
-
-    <div class="couple-names">
-      RIAN VILANI PUTRI, Amd.KL
-    </div>
-    <p class="couple-family">
-      Putri pertama dari<br>
-      Bapak Heri Riswanto &amp; Ibu Tri Maryani, S.Pd
-    </p>
-
-    <p class="couple-divider">&amp;</p>
-
-    <div class="couple-names">
-      DIMAS GUSTI ERLANGGA, Amd.KL
-    </div>
-    <p class="couple-family">
-      Putra tunggal dari<br>
-      Bapak Adang Kadar Sholihat &amp; Ibu Yuniar Mulyati
-    </p>
-  </div>
-</section>
-
 <!-- OUR STORY -->
 <section id="story">
   <div class="background"></div>
@@ -752,7 +745,7 @@ p {
   </div>
 </section>
 
-<!-- SAVE THE DATE -->
+<!-- COUNTDOWN -->
 <section id="date">
   <div class="background"></div>
 
@@ -814,7 +807,7 @@ p {
   </div>
 </section>
 
-<!-- OUR MEMORIES -->
+<!-- GALLERY -->
 <section id="gallery">
   <div class="background"></div>
 
@@ -906,7 +899,7 @@ p {
   </div>
 </section>
 
-<!-- FOTO PREWEDDING HIJAU MENJELANG TERIMA KASIH -->
+<!-- FOTO HIJAU SEBELUM TERIMA KASIH -->
 <section id="closing-photo">
   <div class="closing-photo-wrap">
     <img
@@ -915,7 +908,7 @@ p {
   </div>
 </section>
 
-<!-- CLOSING / TERIMA KASIH -->
+<!-- PENUTUP -->
 <section id="closing">
   <div class="background"></div>
 
@@ -943,7 +936,7 @@ p {
   </div>
 </section>
 
-<!-- MUSIC BUTTON -->
+<!-- TOMBOL MUSIK -->
 <button class="music-button"
         id="musicButton"
         onclick="toggleMusic()"
@@ -955,7 +948,7 @@ p {
   <source src="musik-undangan.mp3" type="audio/mpeg">
 </audio>
 
-<!-- BOTTOM NAVIGATION -->
+<!-- NAVIGASI BAWAH -->
 <nav class="bottom-nav">
   <a href="#cover">Home</a>
   <a href="#main-photo">Foto</a>
@@ -966,7 +959,8 @@ p {
 </nav>
 
 <script>
-/* NAMA TAMU DARI LINK UNDANGAN */
+
+/* NAMA TAMU DARI LINK */
 
 const params = new URLSearchParams(window.location.search);
 const guest = params.get("to");
@@ -984,9 +978,7 @@ function openInvitation() {
 
   const music = document.getElementById("backgroundMusic");
 
-  music.play().catch(() => {
-    // Musik dapat diputar melalui tombol musik.
-  });
+  music.play().catch(() => {});
 }
 
 /* COUNTDOWN */
@@ -1031,7 +1023,7 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* SIMPAN TANGGAL KE KALENDER */
+/* SIMPAN TANGGAL */
 
 function downloadCalendar() {
   const calendarText =
@@ -1063,7 +1055,7 @@ END:VCALENDAR`;
   URL.revokeObjectURL(url);
 }
 
-/* RSVP KE WHATSAPP */
+/* RSVP WHATSAPP */
 
 const RSVP_WHATSAPP = "628XXXXXXXXXX";
 
@@ -1139,6 +1131,7 @@ function toggleMusic() {
     button.textContent = "♪";
   }
 }
+
 </script>
 
 </body>
