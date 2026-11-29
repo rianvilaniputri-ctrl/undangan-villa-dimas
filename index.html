@@ -242,6 +242,125 @@ footer {
   }
   .reveal {opacity:1;transform:none}
 }
+/* ===== PASTEL BOTANICAL GARDEN ===== */
+
+.cover::before,
+.cover::after {
+  content: "🌿  🌸\A 🌷  ❀\A 🌿  🌺";
+  white-space: pre;
+  position: absolute;
+  top: 5%;
+  color: #849681;
+  font-size: clamp(25px, 6vw, 42px);
+  line-height: 1.8;
+  opacity: .72;
+  animation: gardenSway 6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cover::before {
+  left: 2%;
+  text-align: left;
+}
+
+.cover::after {
+  right: 2%;
+  text-align: right;
+  animation-delay: -3s;
+}
+
+.section::before,
+.section::after {
+  content: "❀  🌿";
+  position: absolute;
+  font-size: 30px;
+  color: #849681;
+  opacity: .5;
+  pointer-events: none;
+  animation: gardenSway 7s ease-in-out infinite;
+}
+
+.section::before {
+  top: 18px;
+  left: 12px;
+}
+
+.section::after {
+  bottom: 18px;
+  right: 12px;
+  animation-delay: -2s;
+}
+
+@keyframes gardenSway {
+  0%, 100% {
+    transform: rotate(-5deg) translateY(0);
+  }
+  50% {
+    transform: rotate(7deg) translateY(-10px);
+  }
+}
+
+/* Kelopak bunga berjatuhan */
+.petal {
+  position: fixed;
+  top: -35px;
+  z-index: 10;
+  pointer-events: none;
+  opacity: .65;
+  animation: petalFall linear infinite;
+}
+
+.petal:nth-child(1) {
+  left: 12%;
+  animation-duration: 13s;
+  font-size: 16px;
+}
+
+.petal:nth-child(2) {
+  left: 35%;
+  animation-duration: 17s;
+  animation-delay: 3s;
+  font-size: 12px;
+}
+
+.petal:nth-child(3) {
+  left: 68%;
+  animation-duration: 15s;
+  animation-delay: 5s;
+  font-size: 18px;
+}
+
+.petal:nth-child(4) {
+  left: 88%;
+  animation-duration: 19s;
+  animation-delay: 1s;
+  font-size: 14px;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-30px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+.photo-frame {
+  border: 2px solid #b99b65;
+  outline: 1px solid #d9a9aa;
+  outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .cover::before,
+  .cover::after {
+    font-size: 25px;
+    opacity: .55;
+  }
+}
+
 </style>
 </head>
 
