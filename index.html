@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#788b72">
 <title>Villa & Dimas | Wedding Invitation</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -44,7 +43,7 @@ p { line-height: 1.9; }
 
 a { -webkit-tap-highlight-color: transparent; }
 
-/* COVER FOTO ADAT - LEBIH TERANG DAN UTUH */
+/* COVER FOTO ADAT */
 .cover {
   min-height: 100svh;
   display: flex;
@@ -54,20 +53,40 @@ a { -webkit-tap-highlight-color: transparent; }
   padding: 35px 22px;
   color: white;
   position: relative;
-  background:
-    linear-gradient(
-      rgba(20,22,18,.02),
-      rgba(20,22,18,.18)
-    ),
-    url('foto-prewedding.png') center center / contain no-repeat;
-  background-color: #44372f;
+  isolation: isolate;
+  overflow: hidden;
+  background: #44372f;
+}
+
+/* FOTO ADAT DITAMPILKAN LANGSUNG */
+.cover-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+}
+
+/* LAPISAN TIPIS AGAR TULISAN TERBACA */
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    rgba(20,22,18,.08),
+    rgba(20,22,18,.25)
+  );
+  pointer-events: none;
 }
 
 .cover::before {
   content: "";
   position: absolute;
   inset: 13px;
-  border: 1px solid rgba(255,255,255,.65);
+  border: 1px solid rgba(255,255,255,.55);
   pointer-events: none;
 }
 
@@ -76,7 +95,6 @@ a { -webkit-tap-highlight-color: transparent; }
   z-index: 1;
   max-width: 550px;
   width: 100%;
-  text-shadow: 0 2px 12px rgba(0,0,0,.25);
 }
 
 .cover-kicker {
@@ -114,21 +132,21 @@ a { -webkit-tap-highlight-color: transparent; }
   display: inline-block;
   margin-top: 14px;
   padding: 14px 30px;
-  border: 1px solid rgba(255,255,255,.9);
+  border: 1px solid rgba(255,255,255,.8);
   border-radius: 30px;
   color: white;
   text-decoration: none;
   font-size: 10px;
   letter-spacing: 2px;
-  background: rgba(255,255,255,.16);
+  background: rgba(255,255,255,.12);
   transition: .3s;
 }
 
 .open-button:hover {
-  background: rgba(255,255,255,.3);
+  background: rgba(255,255,255,.25);
 }
 
-/* BACKGROUND HIJAU UNTUK HALAMAN DALAM */
+/* BACKGROUND FOTO HIJAU */
 .pages-world {
   position: relative;
   isolation: isolate;
@@ -186,7 +204,7 @@ section.content-section {
   padding: 35px 25px;
   border: 1px solid rgba(255,255,255,.72);
   border-radius: 4px;
-  background: rgba(250,250,245,.76);
+  background: rgba(250,250,245,.70);
   backdrop-filter: blur(9px);
   -webkit-backdrop-filter: blur(9px);
   box-shadow: 0 15px 45px rgba(45,58,42,.08);
@@ -196,6 +214,17 @@ section.content-section {
   color: var(--gold);
   font-size: 24px;
   margin: 15px 0;
+}
+
+.intro-photo {
+  display: block;
+  width: min(100%, 330px);
+  height: 410px;
+  object-fit: cover;
+  margin: 25px auto;
+  border: 7px solid rgba(255,255,255,.85);
+  border-radius: 170px 170px 8px 8px;
+  box-shadow: 0 12px 35px rgba(45,58,42,.15);
 }
 
 .quote {
@@ -217,7 +246,7 @@ section.content-section {
 .time-box {
   min-width: 68px;
   padding: 14px 8px;
-  background: rgba(255,255,255,.75);
+  background: rgba(255,255,255,.65);
   border: 1px solid rgba(200,174,131,.55);
 }
 
@@ -238,8 +267,8 @@ section.content-section {
 .event-card {
   margin: 20px 0;
   padding: 30px 22px;
-  background: rgba(250,250,245,.82);
-  border: 1px solid rgba(255,255,255,.9);
+  background: rgba(250,250,245,.76);
+  border: 1px solid rgba(255,255,255,.8);
   box-shadow: 0 10px 35px rgba(45,58,42,.07);
 }
 
@@ -274,17 +303,16 @@ section.content-section {
 
 .gallery {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 15px;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
   margin-top: 25px;
 }
 
 .gallery img {
   width: 100%;
-  max-height: 390px;
+  height: 240px;
   object-fit: cover;
-  border: 6px solid rgba(255,255,255,.9);
-  box-shadow: 0 8px 25px rgba(45,58,42,.10);
+  border: 5px solid rgba(255,255,255,.85);
 }
 
 /* WEDDING GIFT */
@@ -294,7 +322,7 @@ section.content-section {
 
 .gift-section .glass {
   background: rgba(35,43,34,.62);
-  border: 1px solid rgba(255,255,255,.45);
+  border: 1px solid rgba(255,255,255,.38);
   color: white;
   box-shadow: 0 15px 45px rgba(20,30,20,.18);
 }
@@ -310,13 +338,13 @@ section.content-section {
 .gift-intro {
   max-width: 470px;
   margin: 0 auto 30px;
-  color: rgba(255,255,255,.92);
+  color: rgba(255,255,255,.88);
   font-size: 12px;
 }
 
 .gift-card {
-  border: 1px solid rgba(255,255,255,.55);
-  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.48);
+  background: rgba(255,255,255,.09);
   padding: 24px 20px;
   margin-top: 17px;
   text-align: left;
@@ -330,7 +358,7 @@ section.content-section {
 }
 
 .gift-label {
-  color: rgba(255,255,255,.82);
+  color: rgba(255,255,255,.72);
   font-size: 9px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -347,7 +375,7 @@ section.content-section {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  border-bottom: 1px solid rgba(255,255,255,.4);
+  border-bottom: 1px solid rgba(255,255,255,.35);
   padding-bottom: 13px;
 }
 
@@ -360,7 +388,7 @@ section.content-section {
 
 .copy-button {
   flex-shrink: 0;
-  border: 1px solid rgba(255,255,255,.75);
+  border: 1px solid rgba(255,255,255,.65);
   color: white;
   background: rgba(255,255,255,.12);
   border-radius: 50%;
@@ -383,7 +411,7 @@ section.content-section {
 
 .gift-note {
   font-size: 10px;
-  color: rgba(255,255,255,.82);
+  color: rgba(255,255,255,.75);
   margin-top: 22px;
 }
 
@@ -394,8 +422,8 @@ section.content-section {
   width: 100%;
   padding: 14px;
   margin: 12px 0;
-  border: 1px solid rgba(120,139,114,.4);
-  background: rgba(255,255,255,.9);
+  border: 1px solid rgba(120,139,114,.35);
+  background: rgba(255,255,255,.82);
   border-radius: 2px;
   font-family: inherit;
   font-size: 12px;
@@ -417,34 +445,12 @@ section.content-section {
   cursor: pointer;
 }
 
-/* FOTO HIJAU MENJELANG PENUTUP */
-.final-photo-section {
-  padding-top: 55px !important;
-  padding-bottom: 55px !important;
-}
-
-.final-photo-frame {
-  max-width: 470px;
-  margin: 25px auto 0;
-  padding: 9px;
-  background: rgba(255,255,255,.86);
-  border: 1px solid rgba(200,174,131,.8);
-  box-shadow: 0 15px 40px rgba(45,58,42,.14);
-}
-
-.final-photo-frame img {
-  display: block;
-  width: 100%;
-  max-height: 570px;
-  object-fit: cover;
-}
-
 /* PENUTUP */
 .closing {
   padding: 90px 22px 125px;
   text-align: center;
   color: white;
-  background: rgba(46,59,43,.62);
+  background: rgba(46,59,43,.55);
 }
 
 .closing .eyebrow {
@@ -476,9 +482,9 @@ section.content-section {
   display: flex;
   justify-content: space-around;
   padding: 12px 5px;
-  border: 1px solid rgba(255,255,255,.85);
+  border: 1px solid rgba(255,255,255,.8);
   border-radius: 40px;
-  background: rgba(250,250,245,.95);
+  background: rgba(250,250,245,.93);
   box-shadow: 0 5px 25px rgba(40,50,40,.16);
   backdrop-filter: blur(12px);
 }
@@ -512,8 +518,12 @@ section.content-section {
     padding: 27px 18px;
   }
 
+  .intro-photo {
+    height: 350px;
+  }
+
   .gallery img {
-    max-height: 320px;
+    height: 175px;
   }
 
   .bottom-nav a {
@@ -523,6 +533,7 @@ section.content-section {
 
 @media(prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+
   .reveal {
     opacity: 1;
     transform: none;
@@ -534,8 +545,14 @@ section.content-section {
 
 <body>
 
-<!-- COVER FOTO ADAT -->
+<!-- HALAMAN PEMBUKA -->
 <section class="cover" id="home">
+
+  <img
+    class="cover-photo"
+    src="./foto-prewedding.png"
+    alt="Foto adat Villa dan Dimas">
+
   <div class="cover-content">
     <p class="cover-kicker">The Wedding Of</p>
     <h1>Villa<br>&<br>Dimas</h1>
@@ -546,32 +563,27 @@ section.content-section {
   </div>
 </section>
 
-<!-- HALAMAN DALAM -->
+<!-- HALAMAN SETELAH COVER -->
 <div class="pages-world">
 
-<!-- PEMBUKAAN TANPA FOTO BESAR -->
 <section class="content-section" id="intro">
   <div class="wrap glass reveal">
     <p class="eyebrow">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
     <h2 class="section-title">With Love</h2>
 
-    <div class="ornament">❧ ✧ ❧</div>
+    <img class="intro-photo"
+      src="foto-prewedding-hijau.png"
+      alt="Villa dan Dimas">
 
-    <p>
-      Dengan memohon rahmat dan ridho Allah SWT,
-      kami bermaksud menyelenggarakan pernikahan kami.
-    </p>
+    <p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami.</p>
 
-    <p class="quote">
-      “Dan di antara tanda-tanda kekuasaan-Nya ialah
-      Dia menciptakan untukmu pasangan hidup...”
-    </p>
+    <div class="ornament">❧</div>
 
+    <p class="quote">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup...”</p>
     <p class="eyebrow">QS. Ar-Rum: 21</p>
   </div>
 </section>
 
-<!-- COUNTDOWN -->
 <section class="content-section" id="countdown">
   <div class="wrap glass reveal">
     <p class="eyebrow">Save The Date</p>
@@ -595,7 +607,6 @@ section.content-section {
   </div>
 </section>
 
-<!-- ACARA -->
 <section class="content-section" id="event">
   <div class="wrap reveal">
     <p class="eyebrow">The Beginning of Forever</p>
@@ -619,7 +630,6 @@ section.content-section {
   </div>
 </section>
 
-<!-- OUR STORY -->
 <section class="content-section" id="story">
   <div class="wrap glass reveal">
     <p class="eyebrow">A Journey of Two Hearts</p>
@@ -634,7 +644,6 @@ section.content-section {
   </div>
 </section>
 
-<!-- GALERI -->
 <section class="content-section" id="gallery">
   <div class="wrap glass reveal">
     <p class="eyebrow">Captured Moments</p>
@@ -643,6 +652,7 @@ section.content-section {
 
     <div class="gallery">
       <img src="foto-prewedding.png" alt="Foto adat Villa dan Dimas">
+      <img src="foto-prewedding-hijau.png" alt="Foto Villa dan Dimas">
     </div>
   </div>
 </section>
@@ -673,13 +683,13 @@ section.content-section {
         <span class="gift-label">Account Name</span><br>
         Rian Vilani Putri
       </p>
+
       <p id="copyMessage" class="gift-note"></p>
     </div>
 
     <div class="gift-card">
       <p class="gift-label">Send Your Gift</p>
       <h3>Kirim Hadiah</h3>
-
       <p class="gift-label">Penerima</p>
       <p class="address-text">Villa & Dimas</p>
 
@@ -696,7 +706,6 @@ section.content-section {
   </div>
 </section>
 
-<!-- RSVP -->
 <section class="content-section" id="rsvp">
   <div class="wrap glass reveal">
     <p class="eyebrow">Kindly Reply</p>
@@ -710,23 +719,6 @@ section.content-section {
     </form>
 
     <p id="wishNotice" style="font-size:10px"></p>
-  </div>
-</section>
-
-<!-- FOTO HIJAU MENJELANG PENUTUP -->
-<section class="content-section final-photo-section" id="final-photo">
-  <div class="wrap glass reveal">
-    <p class="eyebrow">A Beautiful Beginning</p>
-    <h2 class="section-title">Together, Forever</h2>
-    <div class="ornament">❧ ✧ ❧</div>
-
-    <div class="final-photo-frame">
-      <img src="foto-prewedding-hijau.png" alt="Villa dan Dimas">
-    </div>
-
-    <p class="quote">
-      Dua hati, satu perjalanan, selamanya dalam cinta.
-    </p>
   </div>
 </section>
 
