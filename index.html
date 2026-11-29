@@ -44,7 +44,7 @@ p { line-height: 1.9; }
 
 a { -webkit-tap-highlight-color: transparent; }
 
-/* COVER FOTO ADAT */
+/* COVER FOTO ADAT - LEBIH TERANG DAN UTUH */
 .cover {
   min-height: 100svh;
   display: flex;
@@ -55,8 +55,12 @@ a { -webkit-tap-highlight-color: transparent; }
   color: white;
   position: relative;
   background:
-    linear-gradient(rgba(20,22,18,.12), rgba(20,22,18,.38)),
-    url('foto-prewedding.png') center 35% / cover no-repeat;
+    linear-gradient(
+      rgba(20,22,18,.02),
+      rgba(20,22,18,.18)
+    ),
+    url('foto-prewedding.png') center center / contain no-repeat;
+  background-color: #44372f;
 }
 
 .cover::before {
