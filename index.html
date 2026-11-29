@@ -555,5 +555,32 @@ const observer=new IntersectionObserver(entries=>{
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const items = document.querySelectorAll(
+    ".reveal, .reveal-left, .reveal-right, .reveal-zoom"
+  );
+
+  if (!("IntersectionObserver" in window)) {
+    items.forEach(item => item.classList.add("show"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+
+  items.forEach(item => observer.observe(item));
+});
+</script>
+
 </body>
 </html>
