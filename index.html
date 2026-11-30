@@ -237,7 +237,7 @@ p {
   margin-top: 8px;
 }
 
-/* FOTO PREWEDDING UTAMA */
+/* FOTO PREWEDDING UTAMA + OUR BEGINNING */
 
 #main-photo {
   min-height: auto;
@@ -273,43 +273,16 @@ p {
   margin: 0 auto;
 }
 
-/* BACKGROUND */
-
-#welcome .background,
-#story .background,
-#event .background,
-#gallery .background,
-#gift .background {
-  background-image: url("foto-prewedding-hijau.png");
-}
-
-#date .background,
-#media .background,
-#wishes .background {
-  background-image: url("foto-prewedding.png");
-}
-
-/* NAMA MEMPELAI */
+/* NAMA MEMPELAI DI BAWAH FOTO OUR BEGINNING */
 
 .invitation-text {
   max-width: 570px;
-  margin: auto;
+  margin: 0 auto;
+  padding: 35px 8px 15px;
 }
 
 .invitation-text p {
   margin-bottom: 18px;
-}
-
-/* JUDUL THE WEDDING OF */
-
-.wedding-heading {
-  font-family: 'Parisienne', cursive;
-  font-size: clamp(38px, 9vw, 52px);
-  font-weight: 400;
-  line-height: 1.25;
-  color: #f0d9ae;
-  margin-bottom: 10px;
-  text-shadow: 0 1px 3px rgba(0,0,0,.22);
 }
 
 /* ORNAMEN CINCIN */
@@ -370,6 +343,21 @@ p {
   margin: 8px 0;
 }
 
+/* BACKGROUND */
+
+#story .background,
+#event .background,
+#gallery .background,
+#gift .background {
+  background-image: url("foto-prewedding-hijau.png");
+}
+
+#date .background,
+#media .background,
+#wishes .background {
+  background-image: url("foto-prewedding.png");
+}
+
 /* STORY */
 
 .story-card {
@@ -412,7 +400,7 @@ p {
   margin-top: 5px;
 }
 
-/* DETAIL ACARA - REVISI */
+/* DETAIL ACARA */
 
 #event {
   min-height: 100vh;
@@ -691,6 +679,10 @@ p {
     padding: 25px 12px 35px;
   }
 
+  .invitation-text {
+    padding: 30px 4px 10px;
+  }
+
   .event-grid {
     grid-template-columns: 1fr;
     gap: 14px;
@@ -758,9 +750,10 @@ p {
   </div>
 </section>
 
-<!-- FOTO PREWEDDING UTUH -->
+<!-- OUR BEGINNING: FOTO DAN NAMA MEMPELAI -->
 <section id="main-photo">
   <div class="main-photo-wrap">
+
     <div class="photo-heading">
       <p>Our Beginning</p>
     </div>
@@ -769,41 +762,36 @@ p {
       class="full-photo"
       src="foto-prewedding.png"
       alt="Foto prewedding Dimas dan Villa">
-  </div>
-</section>
 
-<!-- HALAMAN NAMA MEMPELAI -->
-<section id="welcome">
-  <div class="background"></div>
+    <!-- NAMA MEMPELAI DI BAWAH FOTO -->
+    <div class="invitation-text">
 
-  <div class="content invitation-text">
+      <svg class="ring-ornament" viewBox="0 0 68 38" aria-label="Ornamen cincin">
+        <circle class="ring-left" cx="27" cy="19" r="11"></circle>
+        <circle class="ring-right" cx="41" cy="19" r="11"></circle>
+      </svg>
 
-    <div class="wedding-heading">The Wedding of</div>
+      <div class="couple-names">
+        Rian Vilani Putri, A.Md.KL
+      </div>
 
-    <svg class="ring-ornament" viewBox="0 0 68 38" aria-label="Ornamen cincin">
-      <circle class="ring-left" cx="27" cy="19" r="11"></circle>
-      <circle class="ring-right" cx="41" cy="19" r="11"></circle>
-    </svg>
+      <p class="couple-family">
+        Putri pertama dari<br>
+        Bapak Heri Riswanto &amp; Ibu Tri Maryani, S.Pd
+      </p>
 
-    <div class="couple-names">
-      Rian Vilani Putri, A.Md.KL
+      <p class="couple-divider">&amp;</p>
+
+      <div class="couple-names">
+        Dimas Gusti Erlangga, A.Md.KL
+      </div>
+
+      <p class="couple-family">
+        Putra tunggal dari<br>
+        Bapak Adang Kadar Sholihat &amp; Ibu Yuniar Mulyati
+      </p>
+
     </div>
-
-    <p class="couple-family">
-      Putri pertama dari<br>
-      Bapak Heri Riswanto &amp; Ibu Tri Maryani, S.Pd
-    </p>
-
-    <p class="couple-divider">&amp;</p>
-
-    <div class="couple-names">
-      Dimas Gusti Erlangga, A.Md.KL
-    </div>
-
-    <p class="couple-family">
-      Putra tunggal dari<br>
-      Bapak Adang Kadar Sholihat &amp; Ibu Yuniar Mulyati
-    </p>
   </div>
 </section>
 
